@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Cambia el área si movemos el vértice? · Laboratorio matemático</title>
+<style>
+  :root{
+    --burdeos:#741B47; --verde:#307F7D; --ocre:#DD9B3F; --texto:#232323; --gris:#646362;
+    --fondo:#FDFCFA; --tb:#F4E9EE; --tv:#E6F0EF; --to:#FAEFDF; --rosa:#B07E93; --linea:#E3DED8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--texto);font-family:Arial,Helvetica,sans-serif;line-height:1.45}
+  .barra{height:6px;background:var(--burdeos)}
+  header{max-width:1100px;margin:0 auto;padding:18px 20px 6px}
+  .etiqueta{font-size:.8rem;font-weight:bold;letter-spacing:.04em;color:var(--verde);text-transform:uppercase}
+  h1{color:var(--burdeos);font-size:2rem;margin:.3em 0 .1em}
+  .sub{color:var(--gris);margin:0 0 .6em;font-size:1.05rem}
+  .acciones{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  a.volver{color:var(--verde);font-weight:bold;text-decoration:none;margin-right:auto}
+  a.volver:hover{text-decoration:underline}
+  button{font:inherit;font-weight:bold;border:0;border-radius:8px;padding:.55em 1em;cursor:pointer;background:var(--verde);color:#fff}
+  button.sec{background:#fff;color:var(--verde);border:2px solid var(--verde)}
+  button:disabled{opacity:.45;cursor:default}
+  button:focus-visible,input:focus-visible,.opcion:focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
+  main{max-width:1100px;margin:0 auto;padding:0 20px 30px}
+  section{background:#fff;border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:18px 20px;margin:16px 0}
+  h2{color:var(--burdeos);font-size:1.35rem;margin:0 0 .4em}
+  h2 .num{display:inline-block;background:var(--burdeos);color:#fff;border-radius:50%;width:1.6em;height:1.6em;text-align:center;line-height:1.6em;font-size:.85em;margin-right:.4em}
+  .opciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:.6em 0}
+  .opcion{background:var(--to);border:2px solid transparent;border-radius:10px;padding:.7em .9em;cursor:pointer;font-weight:bold;color:var(--texto);text-align:left}
+  .opcion.elegida{border-color:var(--ocre);background:#fff}
+  textarea{width:100%;min-height:58px;font:inherit;border:1px solid var(--linea);border-radius:8px;padding:.5em}
+  .rejilla{display:grid;grid-template-columns:minmax(0,3fr) minmax(260px,2fr);gap:18px}
+  @media (max-width:800px){.rejilla{grid-template-columns:1fr}}
+  svg{width:100%;height:auto;background:#fff;border:1px solid var(--linea);border-radius:10px;touch-action:none;user-select:none}
+  .control{margin:.5em 0}
+  .control label{font-weight:bold;display:flex;justify-content:space-between}
+  input[type=range]{width:100%;accent-color:var(--verde)}
+  .casillas label{display:block;margin:.3em 0;cursor:pointer}
+  .medidas{background:var(--tv);border-radius:10px;padding:.7em .9em;margin-top:.6em}
+  .medidas b{color:var(--verde)}
+  .oculto{display:none}
+  .aviso{color:var(--gris);font-size:.95rem}
+  .pasos{display:flex;flex-wrap:wrap;gap:8px;margin:.4em 0 .8em}
+  .pasos button{background:#fff;color:var(--burdeos);border:2px solid var(--burdeos)}
+  .pasos button.activo{background:var(--burdeos);color:#fff}
+  .explica{background:var(--tb);border-radius:10px;padding:.8em 1em;min-height:4.5em}
+  .retos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+  .reto{background:var(--to);border-radius:10px;padding:.8em 1em}
+  .reto b{color:var(--burdeos)}
+  details{margin-top:.5em}
+  summary{cursor:pointer;color:var(--verde);font-weight:bold}
+  .docente{background:var(--tv)}
+  .docente h2{color:var(--verde)}
+  footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;color:var(--gris);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="barra"></div>
+<header>
+  <div class="etiqueta">Formaciones · Razonamiento y prueba</div>
+  <h1>¿Cambia el área si movemos el vértice?</h1>
+  <p class="sub">Predice, mueve el vértice y justifica por qué pasa lo mismo en cualquier posición.</p>
+  <div class="acciones">
+    <a class="volver" href="https://angelgarciamarrero.github.io/laboratorio-matematico/index.html#formaciones">← Volver al laboratorio</a>
+    <button class="sec" id="btnPantalla" type="button">Pantalla completa</button>
+    <button class="sec" id="btnReiniciar" type="button">Reiniciar</button>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="t1">
+    <h2 id="t1"><span class="num">1</span>Predice antes de mover</h2>
+    <p>Un triángulo tiene un lado sobre la base del rectángulo y el tercer vértice en el lado de arriba. Si el vértice se desplaza por el lado de arriba, ¿qué le pasa al área del triángulo?</p>
+    <div class="opciones" role="radiogroup" aria-label="Tu predicción">
+      <button class="opcion" type="button" role="radio" aria-checked="false" data-v="a">Aumenta cuando el vértice va hacia el centro</button>
+      <button class="opcion" type="button" role="radio" aria-checked="false" data-v="b">Disminuye cuando va hacia una esquina</button>
+      <button class="opcion" type="button" role="radio" aria-checked="false" data-v="c">No cambia</button>
+      <button class="opcion" type="button" role="radio" aria-checked="false" data-v="d">Depende del rectángulo</button>
+    </div>
+    <label for="porque"><b>¿Por qué lo crees?</b></label>
+    <textarea id="porque" placeholder="Creo que… porque…"></textarea>
+    <p class="aviso" id="avisoPred">Elige una predicción para poder ver las medidas.</p>
+  </section>
+
+  <section aria-labelledby="t2">
+    <h2 id="t2"><span class="num">2</span>Mueve el vértice</h2>
+    <div class="rejilla">
+      <div>
+        <svg id="lienzo" viewBox="0 0 640 420" role="img" aria-label="Rectángulo con un triángulo inscrito. Arrastra el vértice superior."></svg>
+        <p class="aviso">Arrastra el punto de arriba o usa las flechas del teclado cuando esté seleccionado. Cada cuadradito es una unidad de área.</p>
+      </div>
+      <div>
+        <div class="control"><label for="rv"><span>Posición del vértice</span><span id="rvVal"></span></label><input type="range" id="rv" min="0" max="8" step="0.5" value="3"></div>
+        <div class="control"><label for="rb"><span>Base del rectángulo</span><span id="rbVal"></span></label><input type="range" id="rb" min="4" max="10" step="1" value="8"></div>
+        <div class="control"><label for="rh"><span>Altura del rectángulo</span><span id="rhVal"></span></label><input type="range" id="rh" min="2" max="6" step="1" value="5"></div>
+        <div class="casillas">
+          <label><input type="checkbox" id="cRejilla" checked> Cuadrícula</label>
+          <label><input type="checkbox" id="cAltura"> Altura del triángulo</label>
+          <label><input type="checkbox" id="cFuera"> Dejar salir al vértice del rectángulo</label>
+          <label><input type="checkbox" id="cPerim"> Perímetro del triángulo</label>
+        </div>
+        <button type="button" id="btnMedidas" disabled>Mostrar las medidas</button>
+        <div class="medidas oculto" id="medidas" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t3">
+    <h2 id="t3"><span class="num">3</span>¿Por qué pasa?</h2>
+    <p>Antes de ver los pasos, intenta explicarlo con tus palabras. Después compara.</p>
+    <div class="pasos" role="group" aria-label="Pasos del argumento">
+      <button type="button" data-p="1">1 · Partir el rectángulo</button>
+      <button type="button" data-p="2">2 · Mirar cada mitad</button>
+      <button type="button" data-p="3">3 · Recortar y mover</button>
+      <button type="button" data-p="4">4 · Con la fórmula (ESO)</button>
+      <button type="button" class="sec" data-p="0">Ocultar</button>
+    </div>
+    <div class="explica" id="explica" aria-live="polite">Elige un paso.</div>
+  </section>
+
+  <section aria-labelledby="t4">
+    <h2 id="t4"><span class="num">4</span>Retos para seguir</h2>
+    <div class="retos">
+      <div class="reto"><b>¿Y si el vértice sale?</b><br>Activa «Dejar salir al vértice». ¿Sigue valiendo la mitad? ¿Sirve todavía el argumento de partir el rectángulo?</div>
+      <div class="reto"><b>¿Y el perímetro?</b><br>El área no cambia. ¿El perímetro tampoco? ¿Dónde es más pequeño? ¿Cómo lo sabes?</div>
+      <div class="reto"><b>Inventa una variante</b><br>Cambia una condición: el vértice en un lado vertical, la base más corta que el rectángulo… ¿Qué se mantiene?</div>
+    </div>
+    <details><summary>Ver respuestas</summary>
+      <p>Si el vértice sale por la prolongación del lado de arriba, el área sigue siendo la mitad del rectángulo: la base y la altura no cambian. Lo que deja de servir es el reparto en dos rectángulos, porque la línea vertical ya no corta el rectángulo; queda la razón de la fórmula.</p>
+      <p>El perímetro sí cambia. Es mínimo cuando el vértice está justo en el centro (el triángulo es isósceles) y crece al acercarse a una esquina. Es un contraejemplo de «si el área no cambia, el perímetro tampoco».</p>
+    </details>
+  </section>
+
+  <section class="docente" aria-labelledby="t5">
+    <h2 id="t5">Orientación docente · vínculo curricular</h2>
+    <p><b>Criterio 3.1</b> de Primaria (formular conjeturas, investigando propiedades y relaciones, con representaciones gráficas o herramientas digitales) y de ESO (formular y comprobar conjeturas). Sentido espacial y de la medida. Decreto 211/2022 y Decreto 30/2023 (Canarias).</p>
+    <p>Pide una predicción y una razón antes de mostrar las medidas. En 3.er ciclo, el argumento con papel (recortar los dos triángulos de fuera y ponerlos sobre el de dentro) es una prueba: un ejemplo genérico. En ESO, base por altura entre dos, con la altura fija.</p>
+  </section>
+</main>
+<footer>Actividad de la formación Razonamiento y prueba · Propuesta interactiva.</footer>
+
+<script>
+(function(){
+  const svg = document.getElementById('lienzo');
+  const NS = 'http://www.w3.org/2000/svg';
+  const C = {bur:'#741B47', ver:'#307F7D', ocr:'#DD9B3F', gris:'#646362', tb:'#F4E9EE', to:'#FAEFDF', rosa:'#B07E93', lin:'#E3DED8'};
+  const rv = document.getElementById('rv'), rb = document.getElementById('rb'), rh = document.getElementById('rh');
+  const cRej = document.getElementById('cRejilla'), cAlt = document.getElementById('cAltura'), cFuera = document.getElementById('cFuera'), cPer = document.getElementById('cPerim');
+  const btnMed = document.getElementById('btnMedidas'), med = document.getElementById('medidas'), explica = document.getElementById('explica');
+  let est = {v:3, b:8, h:5, pred:null, medidas:false, paso:0};
+
+  const W = 640, H = 420, M = 40;
+  function escala(){
+    const xmin = cFuera.checked ? -4 : 0, xmax = cFuera.checked ? est.b + 4 : est.b;
+    const s = Math.min((W - 2*M)/(xmax - xmin), (H - 2*M)/(est.h + 0.6));
+    const ox = M + ((W - 2*M) - s*(xmax - xmin))/2 - s*xmin;
+    const oy = H - M - ((H - 2*M) - s*(est.h + 0.6))/2;
+    return {s, ox, oy, xmin, xmax, X:x=>ox + s*x, Y:y=>oy - s*y};
+  }
+  function el(tag, at, padre){ const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); (padre||svg).appendChild(e); return e; }
+  function poly(pts, at){ return el('polygon', Object.assign({points: pts.map(p=>p.join(',')).join(' ')}, at)); }
+  const r1 = x => Math.round(x*100)/100;
+  const fmt = x => (Math.round(x*100)/100).toLocaleString('es-ES');
+
+  function dibujar(){
+    const e = escala(); svg.innerHTML = '';
+    const {X, Y} = e, b = est.b, h = est.h, v = est.v;
+    if (cRej.checked){
+      for (let x = Math.ceil(e.xmin); x <= e.xmax; x++) el('line',{x1:X(x),y1:Y(0),x2:X(x),y2:Y(h),stroke:C.lin,'stroke-width':1});
+      for (let y = 0; y <= h; y++) el('line',{x1:X(e.xmin),y1:Y(y),x2:X(e.xmax),y2:Y(y),stroke:C.lin,'stroke-width':1});
+    }
+    if (cFuera.checked) el('line',{x1:X(e.xmin),y1:Y(h),x2:X(e.xmax),y2:Y(h),stroke:C.rosa,'stroke-width':2,'stroke-dasharray':'6 5'});
+    el('rect',{x:X(0),y:Y(h),width:e.s*b,height:e.s*h,fill:'none',stroke:C.ver,'stroke-width':3});
+    const A=[X(0),Y(0)], B=[X(b),Y(0)], V=[X(v),Y(h)], Hp=[X(v),Y(0)], D=[X(0),Y(h)], Cc=[X(b),Y(h)];
+    const dentro = v >= 0 && v <= b;
+    if (est.paso >= 2 && dentro){
+      poly([A,D,V],{fill:C.to,stroke:C.ocr,'stroke-width':2});
+      poly([B,Cc,V],{fill:C.to,stroke:C.ocr,'stroke-width':2});
+    }
+    poly([A,B,V],{fill: est.paso >= 2 && dentro ? '#E9CFDA' : C.tb, stroke:C.bur,'stroke-width':3,'stroke-linejoin':'round'});
+    if ((cAlt.checked || est.paso >= 1) && (dentro || est.paso === 4 || cAlt.checked)){
+      el('line',{x1:V[0],y1:V[1],x2:Hp[0],y2:Hp[1],stroke:C.gris,'stroke-width':2,'stroke-dasharray':'7 5'});
+      if (!dentro) el('line',{x1:Hp[0],y1:Hp[1],x2:v<0?A[0]:B[0],y2:Hp[1],stroke:C.gris,'stroke-width':1.5,'stroke-dasharray':'3 4'});
+    }
+    if (est.paso === 3 && dentro){
+      const t1 = el('text',{x:(A[0]+V[0]+D[0])/3, y:(A[1]+V[1]+D[1])/3+5,'text-anchor':'middle','font-size':16,'font-weight':'bold',fill:C.ocr}); t1.textContent='=';
+      const t2 = el('text',{x:(B[0]+V[0]+Cc[0])/3, y:(B[1]+V[1]+Cc[1])/3+5,'text-anchor':'middle','font-size':16,'font-weight':'bold',fill:C.ocr}); t2.textContent='=';
+      const t3 = el('text',{x:(A[0]+V[0]+Hp[0])/3, y:(A[1]+V[1]+Hp[1])/3+5,'text-anchor':'middle','font-size':16,'font-weight':'bold',fill:C.bur}); t3.textContent='=';
+      const t4 = el('text',{x:(B[0]+V[0]+Hp[0])/3, y:(B[1]+V[1]+Hp[1])/3+5,'text-anchor':'middle','font-size':16,'font-weight':'bold',fill:C.bur}); t4.textContent='=';
+    }
+    const asa = el('circle',{cx:V[0],cy:V[1],r:13,fill:C.bur,stroke:'#fff','stroke-width':3,tabindex:0,role:'slider','aria-label':'Vértice del triángulo','aria-valuemin':rv.min,'aria-valuemax':rv.max,'aria-valuenow':v,style:'cursor:grab'});
+    asa.addEventListener('pointerdown', ev => { arrastre = true; asa.setPointerCapture(ev.pointerId); });
+    asa.addEventListener('keydown', ev => {
+      if (ev.key === 'ArrowLeft' || ev.key === 'ArrowDown'){ fijarV(est.v - 0.5); ev.preventDefault(); foco(); }
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowUp'){ fijarV(est.v + 0.5); ev.preventDefault(); foco(); }
+    });
+    const lab = el('text',{x:V[0], y:V[1]-20,'text-anchor':'middle','font-size':15,'font-weight':'bold',fill:C.bur}); lab.textContent = 'V';
+    actualizarMedidas();
+  }
+  function foco(){ const c = svg.querySelector('circle'); if (c) c.focus(); }
+  let arrastre = false;
+  svg.addEventListener('pointermove', ev => {
+    if (!arrastre) return;
+    const r = svg.getBoundingClientRect(), e = escala();
+    const x = (ev.clientX - r.left) * (W / r.width);
+    fijarV(Math.round(((x - e.ox) / e.s) * 2) / 2);
+  });
+  window.addEventListener('pointerup', () => { arrastre = false; });
+
+  function limites(){ return cFuera.checked ? [-4, est.b + 4] : [0, est.b]; }
+  function fijarV(x){
+    const [a, z] = limites(); est.v = Math.max(a, Math.min(z, x));
+    rv.value = est.v; dibujar(); etiquetas();
+  }
+  function etiquetas(){
+    document.getElementById('rvVal').textContent = fmt(est.v);
+    document.getElementById('rbVal').textContent = est.b;
+    document.getElementById('rhVal').textContent = est.h;
+  }
+  function dist(p, q){ return Math.hypot(p[0]-q[0], p[1]-q[1]); }
+  function actualizarMedidas(){
+    if (!est.medidas){ med.classList.add('oculto'); return; }
+    const b = est.b, h = est.h, v = est.v;
+    const at = b*h/2, ar = b*h;
+    let html = `Área del triángulo: <b>${fmt(at)}</b> cuadraditos<br>Área del rectángulo: <b>${fmt(ar)}</b> cuadraditos`;
+    if (cPer.checked){
+      const p = b + dist([0,0],[v,h]) + dist([b,0],[v,h]);
+      html += `<br>Perímetro del triángulo: <b>${fmt(p)}</b>`;
+    }
+    med.innerHTML = html; med.classList.remove('oculto');
+  }
+
+  const textos = {
+    0: 'Elige un paso.',
+    1: '<b>Partir el rectángulo.</b> Baja una línea vertical desde el vértice V hasta la base. El rectángulo queda partido en dos rectángulos más pequeños, uno a cada lado de la línea.',
+    2: '<b>Mirar cada mitad.</b> Cada lado inclinado del triángulo es la diagonal de uno de esos dos rectángulos. La diagonal parte un rectángulo en dos triángulos iguales: uno queda dentro del triángulo (burdeos) y otro fuera (ocre).',
+    3: '<b>Recortar y mover.</b> En cada rectángulo pequeño, la parte de dentro y la de fuera son iguales. Si recortas los dos triángulos de fuera, cubren exactamente el de dentro. Por eso el triángulo es siempre la mitad del rectángulo, esté donde esté el vértice. Esta explicación con un caso vale para todos: es un ejemplo genérico.',
+    4: '<b>Con la fórmula (ESO).</b> Área = base × altura : 2. La base es el lado del rectángulo y la altura es la distancia del vértice a la base, que siempre es la altura del rectángulo. Ninguna de las dos depende de dónde esté V. Esta razón vale también cuando el vértice sale del rectángulo.'
+  };
+  document.querySelectorAll('.pasos button').forEach(bt => bt.addEventListener('click', () => {
+    est.paso = +bt.dataset.p;
+    document.querySelectorAll('.pasos button').forEach(o => o.classList.toggle('activo', o === bt && est.paso > 0));
+    let t = textos[est.paso];
+    if ((est.paso === 2 || est.paso === 3) && (est.v < 0 || est.v > est.b)) t += '<br><i>Ahora el vértice está fuera: la línea vertical ya no parte el rectángulo. Vuelve a ponerlo dentro o mira el paso 4.</i>';
+    explica.innerHTML = t; dibujar();
+  }));
+
+  document.querySelectorAll('.opcion').forEach(op => op.addEventListener('click', () => {
+    est.pred = op.dataset.v;
+    document.querySelectorAll('.opcion').forEach(o => { const s = o === op; o.classList.toggle('elegida', s); o.setAttribute('aria-checked', s); });
+    btnMed.disabled = false; document.getElementById('avisoPred').textContent = 'Predicción guardada. Ya puedes mover el vértice y mostrar las medidas.';
+  }));
+  btnMed.addEventListener('click', () => { est.medidas = !est.medidas; btnMed.textContent = est.medidas ? 'Ocultar las medidas' : 'Mostrar las medidas'; actualizarMedidas(); });
+
+  rv.addEventListener('input', () => fijarV(+rv.value));
+  rb.addEventListener('input', () => { est.b = +rb.value; ajustarRango(); fijarV(Math.min(est.v, limites()[1])); });
+  rh.addEventListener('input', () => { est.h = +rh.value; dibujar(); etiquetas(); });
+  function ajustarRango(){ const [a, z] = limites(); rv.min = a; rv.max = z; }
+  [cRej, cAlt, cPer].forEach(c => c.addEventListener('change', dibujar));
+  cFuera.addEventListener('change', () => { ajustarRango(); fijarV(est.v); });
+
+  document.getElementById('btnReiniciar').addEventListener('click', () => {
+    est = {v:3, b:8, h:5, pred:null, medidas:false, paso:0};
+    rv.value = 3; rb.value = 8; rh.value = 5; cRej.checked = true; cAlt.checked = false; cFuera.checked = false; cPer.checked = false;
+    document.querySelectorAll('.opcion').forEach(o => { o.classList.remove('elegida'); o.setAttribute('aria-checked','false'); });
+    document.querySelectorAll('.pasos button').forEach(o => o.classList.remove('activo'));
+    document.getElementById('porque').value = ''; btnMed.disabled = true; btnMed.textContent = 'Mostrar las medidas';
+    document.getElementById('avisoPred').textContent = 'Elige una predicción para poder ver las medidas.';
+    explica.textContent = textos[0]; ajustarRango(); etiquetas(); dibujar();
+  });
+  document.getElementById('btnPantalla').addEventListener('click', () => {
+    try { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); } catch(e){}
+  });
+
+  ajustarRango(); etiquetas(); dibujar();
+})();
+</script>
+</body>
+</html>
