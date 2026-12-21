@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>¿La suma de dos impares es siempre par? · Laboratorio matemático</title><style>*{box-sizing:border-box} :root{--teal:#2d7978;--wine:#78183f;--rose:#ad7c91;--ochre:#d99a37;--paper:#f8f6f2;--ink:#293234;--line:#e4e0dc;--pale:#e5efee}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.45 system-ui,-apple-system,sans-serif}main{max-width:1450px;margin:auto;padding:14px 30px 24px}header{border-top:6px solid var(--teal);background:white}header>div{max-width:1450px;margin:auto;padding:12px 30px}h1{color:var(--wine);font-size:clamp(28px,3.2vw,43px);line-height:1.08;margin:8px 0}h2{font-size:24px;color:var(--teal);margin:0 0 12px}h3{font-size:18px;color:var(--wine);margin:8px 0}p{margin:8px 0}.eyebrow{font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--teal)}a{color:var(--teal);font-weight:650}button,select,input{font:inherit}button,.btn{border:1px solid var(--line);border-radius:8px;padding:9px 14px;background:white;color:var(--wine);cursor:pointer;font-weight:650;display:inline-block;text-decoration:none}button.primary,.btn.primary,button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}button:hover,.btn:hover{border-color:var(--teal)}button:disabled{opacity:.5;cursor:default}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}.panel{border:1px solid var(--line);border-radius:15px;background:white;padding:18px;min-width:0}.hint{background:var(--pale);border-left:4px solid var(--teal);border-radius:8px;padding:15px;margin-top:12px}.question{color:var(--wine);font-weight:700;font-size:21px}.muted{color:#57696b;font-size:14px}.formula{font-size:clamp(20px,3vw,34px);font-weight:750;color:var(--wine);line-height:1.3;margin:10px 0}.readout{display:flex;gap:12px;flex-wrap:wrap}.stat{flex:1;min-width:120px;padding:12px;background:var(--pale);border-radius:8px}.stat b{display:block;color:var(--teal);font-size:26px}.control{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}.control label{font-weight:650;min-width:80px}input[type=range]{accent-color:var(--teal);max-width:100%;flex:1;min-width:80px}input[type=number]{width:88px;padding:5px;border:1px solid #ccc;border-radius:6px}svg{display:block;width:100%;max-height:320px;overflow:visible}svg text{font-family:system-ui,sans-serif}.dots{display:flex;gap:9px;flex-wrap:wrap}.pair{display:flex;gap:4px;border:1px dashed #9ab5b4;border-radius:22px;padding:5px}.dot{width:26px;height:26px;border-radius:50%;background:var(--teal);display:inline-block}.solo{background:var(--ochre)}.rose{background:var(--rose)}.grid{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(75px,1fr))}.tile{border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}.good{background:var(--pale);color:var(--teal)}.bad{background:#f3e8ed;color:var(--wine)}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.big{font-size:clamp(28px,6vw,65px);padding:24px 8px;color:var(--wine)}.tower{display:inline-flex;flex-direction:column-reverse;gap:2px;align-items:center;margin:5px 8px}.cube{display:block;width:32px;height:30px;border:1px solid #ffffff80;border-radius:4px;box-shadow:inset -5px -5px #0001}.towergrid{display:flex;flex-wrap:wrap;gap:9px;align-items:end}.towergrid>div{text-align:center}.scroll{max-height:380px;overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--line)}th{background:var(--pale);position:sticky;top:0}textarea{width:100%;min-height:84px;border:1px solid var(--line);padding:10px;border-radius:8px;font:inherit}.note{font-size:13px;color:#57696b;margin-top:16px}footer{max-width:1450px;margin:auto;padding:8px 30px 24px;color:#57696b;font-size:13px}[hidden]{display:none!important}@media(max-width:850px){.split{grid-template-columns:1fr}main,header>div{padding:16px}.panel{padding:16px}.big{padding:16px 4px}}[hidden]{display:none!important}select,textarea{max-width:100%}select{font:inherit;padding:8px;border:1px solid #c9d4d1;border-radius:8px;background:white;color:#293234}button:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #d99a37;outline-offset:3px}.panel{overflow-wrap:anywhere}.compact{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.small{font-size:14px}.prediction{border-left:3px solid #d99a37;padding:8px 12px;background:#fbf4e8;border-radius:6px;margin:10px 0}.choice{padding:8px 12px}.teacher{margin-top:12px;font-size:14px;color:#516365}.teacher summary{cursor:pointer;font-weight:700;color:#2d7978}.tile:disabled{opacity:.7}.scroll{overscroll-behavior:contain}.toolbar{gap:8px}.stat{min-width:100px;padding:8px}.stat b{font-size:23px}@media(min-width:851px) and (max-height:850px){header>div{padding:8px 24px}h1{font-size:clamp(26px,3vw,36px)}main{padding-top:10px}.panel{padding:14px}h2{font-size:21px;margin-bottom:8px}.toolbar{margin-bottom:10px}svg{max-height:270px}.scroll{max-height:240px}}@media(max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:12px}.stat{min-width:90px}.toolbar{gap:6px}button,.btn{padding:8px 10px}.control label{min-width:65px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{padding:6px 2px;font-size:13px}}@media(prefers-reduced-motion:reduce){*{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}.departed{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px dashed #d99a37;border-radius:50%;color:#9c6418;font-size:15px}
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Suma y multiplicación de impares · Laboratorio matemático</title><style>*{box-sizing:border-box} :root{--teal:#2d7978;--wine:#78183f;--rose:#ad7c91;--ochre:#d99a37;--paper:#f8f6f2;--ink:#293234;--line:#e4e0dc;--pale:#e5efee}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.45 system-ui,-apple-system,sans-serif}main{max-width:1450px;margin:auto;padding:14px 30px 24px}header{border-top:6px solid var(--teal);background:white}header>div{max-width:1450px;margin:auto;padding:12px 30px}h1{color:var(--wine);font-size:clamp(28px,3.2vw,43px);line-height:1.08;margin:8px 0}h2{font-size:24px;color:var(--teal);margin:0 0 12px}h3{font-size:18px;color:var(--wine);margin:8px 0}p{margin:8px 0}.eyebrow{font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--teal)}a{color:var(--teal);font-weight:650}button,select,input{font:inherit}button,.btn{border:1px solid var(--line);border-radius:8px;padding:9px 14px;background:white;color:var(--wine);cursor:pointer;font-weight:650;display:inline-block;text-decoration:none}button.primary,.btn.primary,button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}button:hover,.btn:hover{border-color:var(--teal)}button:disabled{opacity:.5;cursor:default}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}.panel{border:1px solid var(--line);border-radius:15px;background:white;padding:18px;min-width:0}.hint{background:var(--pale);border-left:4px solid var(--teal);border-radius:8px;padding:15px;margin-top:12px}.question{color:var(--wine);font-weight:700;font-size:21px}.muted{color:#57696b;font-size:14px}.formula{font-size:clamp(20px,3vw,34px);font-weight:750;color:var(--wine);line-height:1.3;margin:10px 0}.readout{display:flex;gap:12px;flex-wrap:wrap}.stat{flex:1;min-width:120px;padding:12px;background:var(--pale);border-radius:8px}.stat b{display:block;color:var(--teal);font-size:26px}.control{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}.control label{font-weight:650;min-width:80px}input[type=range]{accent-color:var(--teal);max-width:100%;flex:1;min-width:80px}input[type=number]{width:88px;padding:5px;border:1px solid #ccc;border-radius:6px}svg{display:block;width:100%;max-height:320px;overflow:visible}svg text{font-family:system-ui,sans-serif}.dots{display:flex;gap:9px;flex-wrap:wrap}.pair{display:flex;gap:4px;border:1px dashed #9ab5b4;border-radius:22px;padding:5px}.dot{width:26px;height:26px;border-radius:50%;background:var(--teal);display:inline-block}.solo{background:var(--ochre)}.rose{background:var(--rose)}.grid{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(75px,1fr))}.tile{border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}.good{background:var(--pale);color:var(--teal)}.bad{background:#f3e8ed;color:var(--wine)}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.big{font-size:clamp(28px,6vw,65px);padding:24px 8px;color:var(--wine)}.tower{display:inline-flex;flex-direction:column-reverse;gap:2px;align-items:center;margin:5px 8px}.cube{display:block;width:32px;height:30px;border:1px solid #ffffff80;border-radius:4px;box-shadow:inset -5px -5px #0001}.towergrid{display:flex;flex-wrap:wrap;gap:9px;align-items:end}.towergrid>div{text-align:center}.scroll{max-height:380px;overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--line)}th{background:var(--pale);position:sticky;top:0}textarea{width:100%;min-height:84px;border:1px solid var(--line);padding:10px;border-radius:8px;font:inherit}.note{font-size:13px;color:#57696b;margin-top:16px}footer{max-width:1450px;margin:auto;padding:8px 30px 24px;color:#57696b;font-size:13px}[hidden]{display:none!important}@media(max-width:850px){.split{grid-template-columns:1fr}main,header>div{padding:16px}.panel{padding:16px}.big{padding:16px 4px}}[hidden]{display:none!important}select,textarea{max-width:100%}select{font:inherit;padding:8px;border:1px solid #c9d4d1;border-radius:8px;background:white;color:#293234}button:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #d99a37;outline-offset:3px}.panel{overflow-wrap:anywhere}.compact{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.small{font-size:14px}.prediction{border-left:3px solid #d99a37;padding:8px 12px;background:#fbf4e8;border-radius:6px;margin:10px 0}.choice{padding:8px 12px}.teacher{margin-top:12px;font-size:14px;color:#516365}.teacher summary{cursor:pointer;font-weight:700;color:#2d7978}.tile:disabled{opacity:.7}.scroll{overscroll-behavior:contain}.toolbar{gap:8px}.stat{min-width:100px;padding:8px}.stat b{font-size:23px}@media(min-width:851px) and (max-height:850px){header>div{padding:8px 24px}h1{font-size:clamp(26px,3vw,36px)}main{padding-top:10px}.panel{padding:14px}h2{font-size:21px;margin-bottom:8px}.toolbar{margin-bottom:10px}svg{max-height:270px}.scroll{max-height:240px}}@media(max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:12px}.stat{min-width:90px}.toolbar{gap:6px}button,.btn{padding:8px 10px}.control label{min-width:65px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{padding:6px 2px;font-size:13px}}@media(prefers-reduced-motion:reduce){*{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}.departed{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px dashed #d99a37;border-radius:50%;color:#9c6418;font-size:15px}
 /* Navegación común del laboratorio: independiente de los controles del simulador. */
 body{padding-top:51px}
 .lab-return-bar{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 16px;height:51px;background:#fff;border-bottom:1px solid #e4e0dc;box-shadow:0 2px 6px #302b2210;font:600 14px/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-sizing:border-box}
@@ -9,6 +9,277 @@ body{padding-top:51px}
 .lab-return-bar .lab-return-context{color:#52666a;font-size:12px;text-align:right;line-height:1.3}
 @media(max-width:600px){.lab-return-bar{padding:5px 10px}.lab-return-bar .lab-return-context{display:none}}
 @media print{body{padding-top:0}.lab-return-bar{display:none}}
-</style></head><body><nav class="lab-return-bar" aria-label="Navegación del laboratorio"><a class="lab-return-link" href="index.html#formaciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Volver al laboratorio</a><span class="lab-return-context">Formaciones · Razonamiento y prueba</span></nav><header><div><div class="eyebrow">Formaciones · Razonamiento y prueba</div><h1>¿La suma de dos impares es siempre par?</h1><p>Explora las parejas y descubre qué sucede con las unidades que sobran.</p></div></header><main><nav class="toolbar"><button onclick="full()">Pantalla completa</button><button onclick="location.reload()">Reiniciar</button></nav><div class="split"><section class="panel"><h2>Experimenta</h2><label for="terms">Cantidad de impares</label> <select id="terms"><option>2</option><option>3</option><option>4</option><option>5</option></select><div id="controls"></div><div class="prediction"><label for="predict">Predicción: ¿la suma será par o impar?</label> <select id="predict"><option value="">Elige…</option><option>Par</option><option>Impar</option></select></div><div id="groups"></div><button id="join" class="primary">Juntar las fichas sueltas</button><div id="joined" hidden></div></section><section class="panel"><h2>De la observación a la razón</h2><p class="question">¿Depende la explicación de cuántas parejas haya?</p><textarea aria-label="Conjetura" placeholder="Creo que… porque…"></textarea><button onclick="explain('proof')">Ver argumento general</button><div class="hint" id="proof" hidden><p>Cada impar está formado por parejas y una ficha suelta. Las fichas sueltas se agrupan de dos en dos.</p><div class="formula" id="general"></div><p>El argumento no depende de la cantidad de parejas.</p></div></section></div><details class="teacher"><summary>Orientación docente · vínculo curricular</summary><p>3.1 · Justificar una regularidad mediante representaciones. Propuesta de vinculación didáctica, no cita literal del currículo canario (Decretos 211/2022 y 30/2023).</p><p>Pide una predicción y una razón antes de revelar los resultados. Distingue la comprobación de casos del argumento general.</p></details><p class="note">Actividad de la formación Razonamiento y prueba · Propuesta interactiva.</p></main><script>const $=id=>document.getElementById(id); const val=id=>Number($(id).value); const out=(id,s)=>$(id).innerHTML=s; const txt=(id,s)=>$(id).textContent=s; const range=(id,label,min,max,value,step=1)=>`<div class="control"><label for="${id}">${label}</label><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}"><b id="${id}v">${value}</b></div>`; const watch=(ids,f)=>ids.forEach(id=>$(id).addEventListener('input',f)); const showval=ids=>ids.forEach(id=>txt(id+'v',$(id).value)); const svg=(content,w=600,h=340)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Representación matemática">${content}</svg>`; const stat=(l,v)=>`<div class="stat">${l}<b>${v}</b></div>`; const dot=(cl='')=>`<span class="dot ${cl}"></span>`; const pair=(cl='')=>`<span class="pair">${dot(cl)}${dot(cl)}</span>`; const reps=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''); const explain=(id)=>{$(id).hidden=!$(id).hidden;}; function full(){if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.().catch(()=>{});}
-let joined=false;let quantities=[4,3,2,1,1];function controls(){out('controls',quantities.slice(0,val('terms')).map((n,i)=>range('a'+i,'Parejas '+String.fromCharCode(65+i),0,8,n)).join(''));watch(quantities.slice(0,val('terms')).map((_,i)=>'a'+i),()=>{quantities=quantities.map((n,i)=>$('a'+i)?val('a'+i):n);joined=false;render()});}function render(){let k=val('terms'),a=quantities.slice(0,k),sum=a.reduce((s,n)=>s+n,0),extra=Math.floor(k/2),r=k%2;showval(a.map((_,i)=>'a'+i));out('groups',a.map((n,i)=>`<div style="margin:8px 0"><b>${2*n+1} = ${n} parejas + 1</b><div class="dots">${reps(n,()=>pair(i%2?'rose':''))}${joined?'<span class="departed" title="Ficha trasladada">↘</span>':dot('solo')}</div></div>`).join(''));$('joined').hidden=!joined;out('joined',`<h3>${extra} ${extra===1?'pareja nueva':'parejas nuevas'} con las fichas trasladadas</h3><div class="dots">${reps(extra,()=>pair('solo'))}${r?dot('solo'):''}</div><div class="formula">${a.map(n=>2*n+1).join(' + ')} = ${2*sum+k}</div><p>${sum+extra} parejas${r?' y una suelta':' sin ninguna suelta'}. ${$('predict').value?'Tu predicción '+($('predict').value===(r?'Impar':'Par')?'coincide.':'no coincide; revisa las fichas.') : '¿Qué observas?'}</p>`);txt('join',joined?'Separar las fichas sueltas':'Juntar las fichas sueltas');txt('general',k===2?'(2n + 1) + (2m + 1) = 2(n + m + 1)':`Suma de ${k} impares = 2 × (suma de parejas) + ${k}. La paridad depende de cuántos impares sumamos.`);} $('terms').onchange=()=>{joined=false;$('predict').value='';controls();render()};$('join').onclick=()=>{joined=!joined;render();if(joined)$('joined').animate?.([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'translateY(0)'}],{duration:450})};$('predict').onchange=()=>{if(joined)render()};controls();render();
+
+/* Actividad de paridad: navegación, ejemplos y agrupación de fichas */
+.toolbar{justify-content:space-between;margin-bottom:12px}
+.mode-switch,.utilities,.examples{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.mode-switch .mode{font-size:15px}
+.utilities button{font-size:13px;font-weight:600}
+.examples{margin:12px 0;padding:9px 10px;background:#f3f1ef;border-radius:8px;font-size:15px}
+.examples button{padding:5px 12px;color:var(--teal);font-weight:750}
+.control output{font-weight:750;min-width:28px;text-align:right;color:var(--wine);font-variant-numeric:tabular-nums}
+.control label{min-width:100px}
+.prediction label{font-weight:650;display:block;margin-bottom:5px}
+.prediction select{width:auto;max-width:100%}
+.sum-group{margin:10px 0}
+.sum-group>b{font-size:15px;color:var(--wine)}
+.result{margin-top:13px;border:1px solid #c9dedb;border-radius:8px;background:var(--pale);padding:10px 14px}
+.result h3{margin:0 0 8px}
+.result .formula{margin:7px 0}
+.reflect-list{margin:0 0 20px;padding-left:23px}
+.reflect-list li{padding-left:3px;margin:9px 0;line-height:1.36}
+.question-label{display:block;font-weight:700;color:var(--wine);margin:10px 0 5px}
+textarea{display:block;margin-bottom:10px}
+.array-description{text-align:center;color:var(--wine);font-weight:750;margin:14px 0 8px}
+.array-grid{width:min(100%,calc(var(--cols) * 29px));aspect-ratio:var(--cols) / var(--rows);display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(var(--rows),minmax(0,1fr));margin:0 auto 15px;max-width:100%;isolation:isolate}
+.array-cell{display:grid;place-items:center;min-height:0;min-width:0}
+.array-cell::before{content:"";width:64%;aspect-ratio:1;border-radius:50%;background:var(--teal)}
+.array-pair{display:grid;border:1px dashed #7caead;border-radius:11px;background:#e6f0ee;min-width:0;min-height:0}
+.array-pair.h{grid-template-columns:repeat(2,minmax(0,1fr))}
+.array-pair.v{grid-template-rows:repeat(2,minmax(0,1fr))}
+.array-pair.last-col{border-color:var(--rose);background:#f2e8ed}
+.array-pair.last-col .array-cell::before{background:var(--rose)}
+.array-cell.singleton{border:2px solid #bd7d1f;border-radius:8px;background:#fbf0dc}
+.array-cell.singleton::before{background:var(--ochre)}
+.compare-table th,.compare-table td{text-align:center;vertical-align:middle;padding:8px 6px}
+.compare-table td span{display:block;color:var(--wine);font-weight:650;margin-bottom:5px}
+.compare-table select{width:100%;max-width:145px;font-size:14px;padding:5px}
+.compare-answer{display:block;padding:5px;border-radius:5px}
+.challenge{margin-top:14px}
+.challenge h3{margin:0}
+.challenge #challenge-answer{padding-top:5px}
+@media(min-width:851px){.split{align-items:start}}
+@media(max-width:850px){.mode-switch{width:100%}.mode-switch .mode{flex:1 1 130px}.array-grid{width:min(100%,calc(var(--cols) * 25px))}}
+@media(max-width:480px){.mode-switch .mode{font-size:14px}.examples{font-size:13px}.examples button{font-size:14px;padding:5px 9px}.compare-table th,.compare-table td{padding:6px 3px;font-size:14px}.compare-table select{font-size:12px}.utilities button{font-size:12px}.control label{min-width:80px}}
+</style></head><body><nav class="lab-return-bar" aria-label="Navegación del laboratorio"><a class="lab-return-link" href="index.html#formaciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Volver al laboratorio</a><span class="lab-return-context">Formaciones · Razonamiento y prueba</span></nav><header><div><div class="eyebrow">Formaciones · Razonamiento y prueba</div><h1>¿Qué ocurre al sumar y multiplicar números impares?</h1><p>Predice, comprueba con fichas y explica qué ocurre siempre.</p></div></header>
+<main>
+<nav class="toolbar" aria-label="Investigaciones">
+  <div class="mode-switch"><button type="button" class="mode active" data-mode="sum" aria-pressed="true">Suma de impares</button><button type="button" class="mode" data-mode="product" aria-pressed="false">Multiplicación de impares</button><button type="button" class="mode" data-mode="compare" aria-pressed="false">Compara y reflexiona</button></div>
+  <div class="utilities"><button id="fullscreen">Pantalla completa</button><button id="reset">Reiniciar</button></div>
+</nav>
+<div id="sum-panel">
+  <div class="split">
+    <section class="panel">
+      <h2>¿La suma de dos impares es siempre par?</h2>
+      <p>Construye números impares con parejas y una ficha suelta.</p>
+      <div class="examples"><b>Prueba:</b><button data-example="3,5" data-for="sum">3 + 5</button><button data-example="7,9" data-for="sum">7 + 9</button><button data-example="1,11" data-for="sum">1 + 11</button></div>
+      <div class="control"><label for="terms">Cantidad de impares</label><select id="terms"><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+      <div id="sum-controls"></div>
+      <div class="prediction"><label for="sum-predict">Antes de juntar: ¿la suma será par o impar?</label><select id="sum-predict"><option value="">Elige…</option><option>Par</option><option>Impar</option></select></div>
+      <div id="sum-groups"></div>
+      <button id="sum-join" class="primary">Juntar las fichas sueltas</button>
+      <div id="sum-result" class="result" aria-live="polite" hidden></div>
+    </section>
+    <section class="panel">
+      <h2>Piensa y justifica</h2>
+      <ol class="reflect-list">
+        <li>¿Cuántas fichas quedan sin pareja en cada número impar?</li>
+        <li>¿Qué sucede con las fichas sueltas al sumar dos impares?</li>
+        <li>¿Depende la explicación de los números que elijas? ¿Cómo se lo explicarías a alguien que no ha probado esos números?</li>
+        <li>Si sumas tres impares, ¿qué predices? ¿Y cuatro? ¿De qué depende la paridad de la suma?</li>
+      </ol>
+      <label for="sum-reason" class="question-label">Escribe tu conjetura y tu razón</label>
+      <textarea id="sum-reason" placeholder="Creo que… porque… Esta explicación vale para…"></textarea>
+      <button class="reveal-proof" data-proof="sum" aria-expanded="false">Ver argumento general</button>
+      <div id="sum-proof" class="hint" hidden>
+        <p>Un número impar tiene parejas y una ficha suelta. Al sumar dos impares, las dos fichas sueltas forman una pareja más. Por eso todas las fichas quedan emparejadas, sean cuales sean los impares.</p>
+        <div class="formula">(2a + 1) + (2b + 1) = 2(a + b + 1)</div>
+        <p id="sum-general"></p>
+        <p class="muted">Comprueba los ejemplos con fichas antes de pasar a la expresión algebraica.</p>
+      </div>
+    </section>
+  </div>
+</div>
+<div id="product-panel" hidden>
+  <div class="split">
+    <section class="panel">
+      <h2>¿El producto de dos impares es siempre impar?</h2>
+      <p>Representa el primer número como filas y el segundo como fichas en cada fila.</p>
+      <div class="examples"><b>Prueba:</b><button data-example="3,5" data-for="product">3 × 5</button><button data-example="7,9" data-for="product">7 × 9</button><button data-example="1,11" data-for="product">1 × 11</button></div>
+      <div class="control"><label for="rows">Filas (impar)</label><input id="rows" type="range" min="1" max="17" step="2" value="3"><output id="rows-v" for="rows">3</output></div>
+      <div class="control"><label for="cols">Fichas por fila (impar)</label><input id="cols" type="range" min="1" max="17" step="2" value="5"><output id="cols-v" for="cols">5</output></div>
+      <div class="prediction"><label for="product-predict">Antes de agrupar: ¿el producto será par o impar?</label><select id="product-predict"><option value="">Elige…</option><option>Par</option><option>Impar</option></select></div>
+      <p class="array-description" id="array-description"></p>
+      <div id="array-grid" class="array-grid" role="img"></div>
+      <button id="product-join" class="primary">Formar parejas</button>
+      <div id="product-result" class="result" aria-live="polite" hidden></div>
+    </section>
+    <section class="panel">
+      <h2>Piensa y justifica</h2>
+      <ol class="reflect-list">
+        <li>¿Qué ocurre al agrupar de dos en dos las fichas de cada fila?</li>
+        <li>¿Cuántas fichas quedan en la última columna? ¿Por qué ese número es impar?</li>
+        <li>Si emparejas las fichas de esa columna, ¿cuántas se quedan sin pareja?</li>
+        <li>¿Cambiaría algo si giras el rectángulo? ¿Y si uno de los factores fuese par?</li>
+      </ol>
+      <label for="product-reason" class="question-label">Escribe tu conjetura y tu razón</label>
+      <textarea id="product-reason" placeholder="El producto de dos impares… porque…"></textarea>
+      <button class="reveal-proof" data-proof="product" aria-expanded="false">Ver argumento general</button>
+      <div id="product-proof" class="hint" hidden>
+        <p>Cada fila tiene un número impar de fichas: podemos formar parejas y dejar una ficha en la última columna. Esa columna tiene tantas fichas como filas, y el número de filas también es impar. Al emparejarla, queda exactamente una ficha suelta.</p>
+        <div class="formula">(2a + 1)(2b + 1) = 2(2ab + a + b) + 1</div>
+        <p>El argumento vale para cualquier par de números impares positivos. La expresión algebraica permite extenderlo a todos los enteros impares.</p>
+      </div>
+    </section>
+  </div>
+</div>
+<div id="compare-panel" hidden>
+  <div class="split">
+    <section class="panel"><h2>Los mismos números, dos operaciones</h2>
+      <p>Predice la paridad de cada resultado. Después comprueba y busca una explicación que sirva en todos los ejemplos.</p>
+      <div class="scroll"><table class="compare-table"><thead><tr><th scope="col">Números</th><th scope="col">Suma</th><th scope="col">Producto</th></tr></thead><tbody id="comparison"></tbody></table></div>
+      <button id="compare-reveal" class="primary">Comprobar resultados</button>
+      <p id="compare-feedback" class="result" aria-live="polite" hidden></p>
+      <div class="hint challenge"><h3>Un nuevo reto</h3><p>¿Qué pasa si uno de los números es par? Predice para 4 y 5: ¿4 + 5 será par o impar? ¿Y 4 × 5?</p><button id="challenge-reveal" aria-expanded="false">Comprobar el reto</button><div id="challenge-answer" hidden><p><strong>4 + 5 = 9 (impar)</strong>: las parejas del 4 no cambian la ficha suelta del 5.</p><p><strong>4 × 5 = 20 (par)</strong>: hay cuatro filas, que se pueden emparejar completas.</p><p>¿Y si los dos números son pares? Construye un ejemplo y explica por qué.</p></div></div>
+    </section>
+    <section class="panel">
+      <h2>De comprobar a demostrar</h2>
+      <ol class="reflect-list">
+        <li>¿Qué tienen en común todas las sumas de dos impares? ¿Y todos los productos?</li>
+        <li>¿Por qué las dos operaciones dan resultados de distinta paridad, aunque partamos de los mismos números?</li>
+        <li>Si consigues cien ejemplos que cumplen una afirmación, ¿eso demuestra que se cumple siempre? ¿Qué argumento te convence?</li>
+        <li>¿Qué ocurrirá con el producto de tres números impares? ¿Cómo podrías justificarlo sin calcular el producto?</li>
+      </ol>
+      <label for="final-reason" class="question-label">Conclusión: qué ocurre, por qué y hasta dónde llega</label>
+      <textarea id="final-reason" rows="5" placeholder="He descubierto que… Pasa porque… Vale para…"></textarea>
+      <button class="reveal-proof" data-proof="compare" aria-expanded="false">Contrastar mi conclusión</button>
+      <div id="compare-proof" class="hint" hidden>
+        <p><strong>Suma:</strong> las dos fichas sueltas forman una pareja más. Dos impares suman un par.</p>
+        <p><strong>Producto:</strong> las parejas ocupan el rectángulo salvo una ficha. Dos impares multiplicados dan un impar.</p>
+        <p>Multiplicar un impar por otro impar vuelve a dar un impar; podemos repetir el razonamiento al añadir más factores impares.</p>
+      </div>
+    </section>
+  </div>
+</div>
+<details class="teacher"><summary>Orientación docente · vínculo curricular</summary>
+  <p>3.1 · Justificar una regularidad mediante representaciones. Propuesta de vinculación didáctica, no cita literal del currículo canario (Decretos 211/2022 y 30/2023).</p>
+  <p><strong>Manipulativo:</strong> representar 3 y 5 con fichas, sumar y emparejar; después construir 3 filas de 5 fichas y buscar parejas. <strong>Gráfico:</strong> reproducir la agrupación en el simulador, cambiar los números y anticipar qué queda sin pareja. <strong>Simbólico:</strong> escribir la afirmación con sus condiciones y, en ESO, justificarla con 2a + 1 y 2b + 1.</p>
+  <p>Recoge las predicciones y justificaciones antes de mostrar los resultados. Usa el caso de la suma de tres impares y el de un factor par como contraste. Un ejemplo que funciona comprueba un caso; explicar por qué la agrupación vale para cualquier número impar aporta un argumento general.</p>
+</details><p class="note">Actividad de la formación Razonamiento y prueba · Propuesta interactiva.</p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const val=id=>Number($(id).value);
+const txt=(id,s)=>$(id).textContent=s;
+const out=(id,s)=>$(id).innerHTML=s;
+const reps=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const dot=(cl='')=>'<span class="dot '+cl+'" aria-hidden="true"></span>';
+const pair=(cl='')=>'<span class="pair" aria-hidden="true">'+dot(cl)+dot(cl)+'</span>';
+const odd=n=>2*n+1;
+const parity=n=>n%2===0?'Par':'Impar';
+let quantities=[1,2,2,1,1],sumJoined=false,productJoined=false,mode='sum';
+const comparisonPairs=[[3,5],[7,9],[1,11]];
+function proofOpen(which,open){
+  $(which+'-proof').hidden=!open;
+  const btn=document.querySelector('[data-proof="'+which+'"]');
+  btn.setAttribute('aria-expanded',String(open));
+  btn.textContent=open?'Ocultar argumento':which==='compare'?'Contrastar mi conclusión':'Ver argumento general';
+}
+function resetInvestigation(which){
+  $(which+'-predict').value='';
+  if(which==='sum')sumJoined=false; else productJoined=false;
+  proofOpen(which,false);
+}
+function registerExamples(){
+  document.querySelectorAll('[data-example]').forEach(btn=>btn.addEventListener('click',()=>{
+    const [a,b]=btn.dataset.example.split(',').map(Number);
+    quantities[0]=(a-1)/2;quantities[1]=(b-1)/2;
+    $('terms').value='2'; resetInvestigation('sum');resetInvestigation('product');
+    sumControls();renderSum();renderProduct();
+  }));
+}
+function sumControls(){
+  const k=val('terms');
+  out('sum-controls',quantities.slice(0,k).map((n,i)=>'<div class="control"><label for="a'+i+'">Impar '+String.fromCharCode(65+i)+'</label><input id="a'+i+'" type="range" min="1" max="17" step="2" value="'+odd(n)+'"><output id="a'+i+'v" for="a'+i+'">'+odd(n)+'</output></div>').join(''));
+  for(let i=0;i<k;i++)$('a'+i).addEventListener('input',()=>{
+    quantities[i]=(val('a'+i)-1)/2;
+    resetInvestigation('sum');
+    if(i<2)resetInvestigation('product');
+    renderSum();renderProduct();
+  });
+}
+function predictionFeedback(id,correct){
+  const p=$(id).value;
+  return p?(p===correct?'Tu predicción coincide.':'Tu predicción no coincide: revisa la agrupación.'):'¿Qué observas?';
+}
+function renderSum(){
+  const k=val('terms'),a=quantities.slice(0,k),nPairs=a.reduce((s,n)=>s+n,0),extra=Math.floor(k/2),r=k%2,total=2*nPairs+k;
+  a.forEach((n,i)=>{ $('a'+i).value=odd(n);txt('a'+i+'v',odd(n)); });
+  out('sum-groups',a.map((n,i)=>'<div class="sum-group"><b>'+odd(n)+' = '+n+' '+(n===1?'pareja':'parejas')+' + 1</b><div class="dots">'+reps(n,()=>pair(i%2?'rose':''))+(sumJoined?'<span class="departed" title="Ficha trasladada">↘</span>':dot('solo'))+'</div></div>').join(''));
+  $('sum-result').hidden=!sumJoined;
+  out('sum-result','<h3>Fichas sueltas trasladadas</h3><div class="dots">'+reps(extra,()=>pair('solo'))+(r?dot('solo'):'')+'</div><div class="formula">'+a.map(odd).join(' + ')+' = '+total+'</div><p><strong>'+parity(total)+'</strong>: '+(nPairs+extra)+' parejas'+(r?' y una ficha suelta.':' sin ninguna ficha suelta.')+' '+predictionFeedback('sum-predict',parity(total))+'</p>');
+  txt('sum-join',sumJoined?'Separar las fichas sueltas':'Juntar las fichas sueltas');
+  txt('sum-general',k===2?'Si sumamos más impares, la paridad depende de cuántos sumandos haya.':'Con '+k+' impares, quedan '+extra+(extra===1?' pareja nueva':' parejas nuevas')+(r?' y una ficha suelta.':' y ninguna ficha suelta.')+' La paridad depende de la cantidad de impares que sumamos.');
+}
+function cell(row,col,kind='',direction=''){
+  const pos='grid-row:'+row+(direction==='v'?' / span 2':'')+';grid-column:'+col+(direction==='h'?' / span 2':'');
+  if(direction)return '<span class="array-pair '+direction+' '+kind+'" style="'+pos+'"><i class="array-cell"></i><i class="array-cell"></i></span>';
+  return '<span class="array-cell '+kind+'" style="'+pos+'"></span>';
+}
+function renderProduct(){
+  const rows=odd(quantities[0]),cols=odd(quantities[1]),grid=$('array-grid');
+  $('rows').value=rows;$('cols').value=cols;txt('rows-v',rows);txt('cols-v',cols);
+  txt('array-description',rows+' '+(rows===1?'fila':'filas')+' de '+cols+' '+(cols===1?'ficha':'fichas'));
+  grid.style.setProperty('--cols',cols);grid.style.setProperty('--rows',rows);
+  grid.setAttribute('aria-label',rows+' filas de '+cols+' fichas'+(productJoined?', agrupadas en parejas y una ficha suelta':''));
+  let parts=[];
+  if(!productJoined){
+    for(let i=1;i<=rows;i++)for(let j=1;j<=cols;j++)parts.push(cell(i,j));
+  }else{
+    for(let i=1;i<=rows;i++)for(let j=1;j<cols;j+=2)parts.push(cell(i,j,'','h'));
+    for(let i=1;i<rows;i+=2)parts.push(cell(i,cols,'last-col','v'));
+    parts.push(cell(rows,cols,'singleton'));
+  }
+  grid.innerHTML=parts.join('');
+  $('product-result').hidden=!productJoined;
+  const horizontal=rows*(cols-1)/2,vertical=(rows-1)/2,total=rows*cols;
+  out('product-result','<div class="formula">'+rows+' × '+cols+' = '+total+'</div><p><strong>Impar:</strong> '+horizontal+' parejas en las filas + '+vertical+' en la última columna + 1 ficha suelta. '+predictionFeedback('product-predict','Impar')+'</p>');
+  txt('product-join',productJoined?'Separar las parejas':'Formar parejas');
+}
+function buildComparison(){
+  out('comparison',comparisonPairs.map(([a,b],i)=>'<tr><th scope="row">'+a+' y '+b+'</th><td><span>'+a+' + '+b+'</span><select id="cp-s'+i+'" aria-label="Paridad de '+a+' más '+b+'"><option value="">¿Par o impar?</option><option>Par</option><option>Impar</option></select><strong class="compare-answer" id="answer-s'+i+'" hidden></strong></td><td><span>'+a+' × '+b+'</span><select id="cp-p'+i+'" aria-label="Paridad de '+a+' por '+b+'"><option value="">¿Par o impar?</option><option>Par</option><option>Impar</option></select><strong class="compare-answer" id="answer-p'+i+'" hidden></strong></td></tr>').join(''));
+}
+let compareShown=false;
+function renderComparison(){
+  let correct=0,answered=0;
+  comparisonPairs.forEach(([a,b],i)=>{
+    [['s',a+b],['p',a*b]].forEach(([op,v])=>{
+      const pred=$('cp-'+op+i),ans=$('answer-'+op+i);
+      ans.hidden=!compareShown;pred.hidden=compareShown;
+      const p=pred.value,actual=parity(v); if(p){answered++;if(p===actual)correct++;}
+      ans.className='compare-answer '+(p&&p!==actual?'bad':'good');
+      ans.textContent=v+' · '+actual.toLowerCase()+(p?(p===actual?' ✓':' · revisa'):'');
+    });
+  });
+  $('compare-feedback').hidden=!compareShown;
+  txt('compare-feedback',answered?'Coinciden '+correct+' de '+answered+' predicciones. ¿Por qué sucede lo mismo en todos los ejemplos?':'¿Qué regularidad observas? Explica por qué se cumple.');
+  txt('compare-reveal',compareShown?'Volver a predecir':'Comprobar resultados');
+}
+function changeMode(next){
+  mode=next;
+  document.querySelectorAll('[data-mode]').forEach(btn=>{
+    const active=btn.dataset.mode===next;
+    btn.setAttribute('aria-pressed',String(active));btn.classList.toggle('active',active);
+  });
+  ['sum','product','compare'].forEach(m=>$(m+'-panel').hidden=m!==next);
+  if(next==='sum')renderSum();if(next==='product')renderProduct();
+}
+$('terms').addEventListener('change',()=>{resetInvestigation('sum');sumControls();renderSum();});
+$('sum-join').addEventListener('click',()=>{sumJoined=!sumJoined;renderSum();});
+$('sum-predict').addEventListener('change',()=>{if(sumJoined)renderSum();});
+['rows','cols'].forEach((id,i)=>$(id).addEventListener('input',()=>{
+  quantities[i]=(val(id)-1)/2;
+  resetInvestigation('sum');resetInvestigation('product');
+  renderSum();renderProduct();
+}));
+$('product-join').addEventListener('click',()=>{productJoined=!productJoined;renderProduct();});
+$('product-predict').addEventListener('change',()=>{if(productJoined)renderProduct();});
+document.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>changeMode(btn.dataset.mode)));
+document.querySelectorAll('[data-proof]').forEach(btn=>btn.addEventListener('click',()=>proofOpen(btn.dataset.proof,$(btn.dataset.proof+'-proof').hidden)));
+$('compare-reveal').addEventListener('click',()=>{compareShown=!compareShown;renderComparison();});
+$('challenge-reveal').addEventListener('click',()=>{const show=$('challenge-answer').hidden;$('challenge-answer').hidden=!show;$('challenge-reveal').setAttribute('aria-expanded',String(show));txt('challenge-reveal',show?'Ocultar la respuesta':'Comprobar el reto');});
+$('fullscreen').addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.().catch(()=>{});});
+$('reset').addEventListener('click',()=>location.reload());
+registerExamples();sumControls();renderSum();renderProduct();buildComparison();renderComparison();changeMode('sum');
 </script></body></html>
