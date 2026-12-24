@@ -120,11 +120,25 @@ const SCANS=JSON.parse(document.getElementById('facsimiles').textContent);
 const previo=i=>i===6?4:i-1;
 const NOMBRE = {"3.1":"Conjeturar y argumentar","3.2":"Plantear problemas","4.1":"Patrones y algoritmos","4.2":"Modelizar y resolver"};
 const SESION = {
- "3.1":"Propuesta de aplicación (V6.4): la uve mágica (8–23), contraejemplos y triángulo (25–27), torres (31–36), lámparas (38–47) y análisis de evidencias (42–45).",
- "3.2":"Propuesta de aplicación (V6.4): plantear variantes de la uve, las torres y Mesas y sillas (49–56), y transformar ejercicios (58). En Primaria, ajustar la tarea a situaciones cotidianas; una variante por sí sola no acredita el criterio.",
- "4.1":"Propuesta de aplicación (V6.4): patrones de las torres (31–36) y predicciones de las lámparas (38–47).",
- "4.2":"Propuesta de aplicación (V6.4): organización de las torres (31–36) y laboratorio de lámparas (38–47). Ajustar la exigencia al criterio de cada ciclo o curso."};
+ "3.1":"En la presentación M2S4 (número de diapositiva): el intruso (6–8), la uve mágica (9–30, con el análisis de evidencias en 24–30), ¿siempre, a veces o nunca? (31–40) y las lámparas (48–52).",
+ "3.2":"En la presentación M2S4 (número de diapositiva): plantear variantes de las torres (44) y de Mesas y sillas (53–61), y transformar un ejercicio propio (65). En Primaria, ajustar la tarea a situaciones cotidianas; una variante por sí sola no acredita el criterio.",
+ "4.1":"En la presentación M2S4 (número de diapositiva): patrones de las torres (41–47) y predicciones de las lámparas (48–52).",
+ "4.2":"En la presentación M2S4 (número de diapositiva): organización de las torres (41–47) y laboratorio de lámparas (48–52). Ajustar la exigencia al criterio de cada ciclo o curso."};
 let et = 1, cr = 0, modo = 'ficha';
+/* Enlaces propios: #5-6/3.1 abre la ficha de ese curso y criterio; #progresion/3.2 abre la progresión; #registro, el registro */
+const CURSOS = ['3-4','5-6','1eso','2eso','3eso','4eso-a','4eso-b'], CODIGOS = ['3.1','3.2','4.1','4.2'];
+function leeEnlace(){
+  const [a,b] = location.hash.slice(1).toLowerCase().split('/');
+  const c = CODIGOS.indexOf(b), k = CURSOS.indexOf(a);
+  if(a==='registro'){ modo='reg'; return true; }
+  if(a==='progresion'){ modo='prog'; if(c>=0) cr=c; return true; }
+  if(k>=0){ modo='ficha'; et=k; if(c>=0) cr=c; return true; }
+  return false;
+}
+function ponEnlace(){
+  const h = '#'+(modo==='reg' ? 'registro' : (modo==='prog' ? 'progresion' : CURSOS[et])+'/'+CODIGOS[cr]);
+  if(location.hash!==h) try{ history.replaceState(null,'',h) }catch(e){}
+}
 const $ = id => document.getElementById(id);
 function boton(cont, html, on, fn){const b=document.createElement('button');b.innerHTML=html;b.setAttribute('aria-pressed',on);b.onclick=fn;cont.appendChild(b);return b}
 function menus(){
@@ -242,8 +256,9 @@ function enlazaRegistro(){
     const filas=GRUPO.map(g=>[g.alumno,g.tarea,g.fecha,nomTipo(g.tipo)].concat(g.ind).concat([g.ayudas,g.literal,g.siguiente]).map(x=>String(x).replace(/[\t\n]+/g,' ')).join('\t'));
     copia(ts,[cab.join('\t')].concat(filas).join('\n'),'Copiar la tabla para una hoja de cálculo')};
 }
-function pinta(){
+function pinta(enlace=true){
   menus();
+  if(enlace) ponEnlace();
   document.querySelectorAll('#etapas,#criterios').forEach(f=>f.style.display = modo==='reg' ? 'none' : '');
   $('vista').innerHTML = modo==='ficha' ? ficha() : modo==='prog' ? prog() : registro();
   if(modo==='reg') enlazaRegistro(); else { $('vista').oninput=null; $('vista').onchange=null; }
@@ -254,7 +269,9 @@ function pinta(){
 $('vFicha').onclick=()=>{modo='ficha';pinta()};
 $('vProg').onclick=()=>{modo='prog';pinta()};
 $('vReg').onclick=()=>{modo='reg';pinta()};
-pinta();
+leeEnlace();
+pinta(false);
+addEventListener('hashchange',()=>{ if(leeEnlace()) pinta() });
 }
 </script>
 </body>
